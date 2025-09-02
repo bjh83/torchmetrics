@@ -1,0 +1,22 @@
+module(name = "torchmetrics", version = "0.0.0")
+
+bazel_dep(name = "pytorch", version = "0.0.0")
+bazel_dep(name = "rules_python", version = "1.5.1")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(python_version = "3.10")
+use_repo(python, "python_3_10")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "torchmetrics-pip",
+    python_version = "3.10",
+    requirements_lock = "//:requirements.lock",
+)
+use_repo(pip, pip = "torchmetrics-pip")
+
+git_override(
+  module_name = "pytorch",
+  remote = "https://github.com/bjh83/pytorch.git",
+  commit = "b02c53eb94d653f5bf9779ffa4eea7e09a734dd7",
+)
